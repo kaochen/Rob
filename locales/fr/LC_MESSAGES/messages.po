@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-02-23 21:11+0100\n"
+"POT-Creation-Date: 2026-11-28 18:14+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -49,59 +49,81 @@ msgstr ""
 msgid "I'm sorry, I had trouble processing that."
 msgstr ""
 
-#: ../../../src/text_to_speech.py:8
-msgid "  Initializing Text-to-Speech..."
-msgstr ""
-
 #: ../../../src/text_to_speech.py:13
-msgid "Text-to-Speech is up and running!"
+#, python-brace-format
+msgid "  Initializing Text-to-Speech with the voice of model '{model}'..."
 msgstr ""
 
-#: ../../../src/text_to_speech.py:16
-msgid "Failed to load TTS model"
+#: ../../../src/text_to_speech.py:19
+msgid "CUDA is not available. TTS synthesis may be slow."
+msgstr ""
+
+#: ../../../src/text_to_speech.py:24
+msgid "CUDA is available. TTS synthesis should be faster."
 msgstr ""
 
 #: ../../../src/text_to_speech.py:44
+msgid "Text-to-Speech is up and running!"
+msgstr ""
+
+#: ../../../src/text_to_speech.py:49
+msgid "Failed to load TTS model"
+msgstr ""
+
+#: ../../../src/text_to_speech.py:96
 msgid "Error during TTS synthesis"
 msgstr ""
 
-#: ../../../chatbot.py:79
+#: ../../../chatbot.py:74
 msgid "Stop button ready on GPIO 22"
 msgstr ""
 
-#: ../../../chatbot.py:83
+#: ../../../chatbot.py:78
 msgid "WARNING: GPIO pins not accessible"
 msgstr ""
 
-#: ../../../chatbot.py:100
+#: ../../../chatbot.py:95
 msgid "Usage: --mic-target <source-id-or-name>"
 msgstr ""
 
-#: ../../../chatbot.py:104
+#: ../../../chatbot.py:99
 msgid "Received shutdown signal"
 msgstr ""
 
-#: ../../../chatbot.py:147
-msgid "I am ready!"
-msgstr "Je suis prêt"
+#: ../../../chatbot.py:153
+msgid "I am ready! Speak to me and I will respond. Say goodbye to exit."
+msgstr "Je suis prêt! Parlez moi et je répondrais. Dites au revoir pour quitter"
 
-#: ../../../chatbot.py:172 ../../../chatbot.py:179
+#: ../../../chatbot.py:162 ../../../chatbot.py:171
 msgid " Stop button pressed"
 msgstr ""
 
-#: ../../../chatbot.py:185
+#: ../../../chatbot.py:180
 msgid "You said:"
 msgstr ""
 
-#: ../../../chatbot.py:196
+#: ../../../chatbot.py:190
 msgid "Assistant:"
 msgstr ""
 
-#: ../../../chatbot.py:202
+#: ../../../chatbot.py:201
 #, python-brace-format
-msgid "Ready again in {AUTO_RESTART_DELAY}s..."
+msgid "Response played in {tts_time:.2f}s"
 msgstr ""
 
-#: ../../../chatbot.py:227
+#: ../../../chatbot.py:214
+#, python-brace-format
+msgid "Ready again in {AUTO_RESTART_DELAY} seconds..."
+msgstr ""
+
+#: ../../../chatbot.py:237
 msgid "Goodbye"
 msgstr "Au revoir"
+
+#~ msgid "I am ready! Speak to me and I will respond. Say 'goodbye' to exit."
+#~ msgstr ""
+#~ "Je suis prêt! Parlez-moi et je vous repondrais. Dites 'Au revoir' pour "
+#~ "quitter."
+
+#~ msgid "I am ready!"
+#~ msgstr "Je suis prêt"

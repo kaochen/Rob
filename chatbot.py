@@ -150,7 +150,7 @@ def main():
 
     ## Welcome message
     print("\n" + "="*50)
-    msg_hello = _("I am ready!")
+    msg_hello = _("I am ready! Speak to me and I will respond. Say goodbye to exit.")
     print(f"🤖 {msg_hello}")
     tts.synthesize_and_play(msg_hello, voice=tts_voice)
     print("="*50)
