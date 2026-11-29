@@ -9,6 +9,11 @@ import base64
 
 import src.settings as settings
 
+### Setup Localization
+import gettext
+gettext.install('messages', localedir='locales', names=['gettext'])
+
+
 # --- CONFIGURATION ---
 # Indiquez le chemin exact vers le fichier .gguf (ou le dossier le contenant)
 def setup_settings_for_llama_server(settings_dict):
@@ -79,6 +84,56 @@ def query_llama(base_url: str, prompt: str) -> str:
         result = json.loads(raw_body)
         return result["choices"][0]["message"]["content"]
 
+# Query the Llama server for a response based on the conversation history
+def query_llama_with_history(base_url: str, conversation_history: list) -> str:
+    endpoint = f"{base_url.rstrip('/')}/chat/completions"
+    print(f"Envoi vers : {endpoint}")
+
+    payload = {
+        "messages": conversation_history,
+        "temperature": 0.7,
+        "max_tokens": 256
+    }
+    print(f"Payload: {payload}")
+    req = urllib.request.Request(
+        f"{base_url}/chat/completions",
+        data=json.dumps(payload).encode("utf-8"),
+        headers={"Content-Type": "application/json"},
+        method="POST"
+    )
+    with urllib.request.urlopen(req) as response:
+        raw_body = response.read().decode("utf-8")
+        print("Réponse brute du serveur :", raw_body)
+        result = json.loads(raw_body)
+        return result["choices"][0]["message"]["content"]
+
+
+#use the Llama server to generate a response based on the conversation history
+def generate_response(base_url: str, conversation_history: list) -> tuple:
+    print("💭 Thinking...")
+    try:
+        resp = query_llama_with_history(base_url, conversation_history)
+        conversation_history.append({'role': 'assistant', 'content': resp})
+        return resp, conversation_history
+    except Exception as e:
+        print(f"❌ LLM Error: {e}")
+        response = _("I'm sorry, I had trouble processing that.")
+        return response, conversation_history
+
+def append_user_message(conversation_history: list, user_text: str) -> list:
+    conversation_history.append({'role': 'user', 'content': user_text})
+    return conversation_history
+
+
+
+#Print the conversation history for debugging purposes
+def print_conversation_history(conversation_history):
+    print("\n📜 Conversation History:")
+    for msg in conversation_history:
+        role = "You" if msg['role'] == 'user' else "Assistant"
+        print(f"{role}: {msg['content']}")
+
+#Init Llama server
 def init_llama_server(settings_dict):
     settings_dict = setup_settings_for_llama_server(settings_dict)
     model_file = resolve_model_file(settings.read_setting("llm_server.model_path", settings_dict))

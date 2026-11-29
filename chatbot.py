@@ -127,7 +127,8 @@ def main():
     #read settings
     settings_dict = settings.load_settings()
     #init models
-    llm_name = llm.init_llm()
+    ##llm_name = llm.init_llm()
+    #init llama server
     llm_server_process = llama_server.init_llama_server(settings_dict)
    
     #init speech-to-text
@@ -188,13 +189,15 @@ def main():
 
                     ## Generate response from LLM and update conversation history
                     reply_start_time = time.time()
-                    reply, conversation_history = llm.generate_response(user_text, conversation_history, llm_name)
+                    conversation_history = llama_server.append_user_message(conversation_history, user_text)
+                    reply, conversation_history = llama_server.generate_response(settings.read_setting("llm_server.base_url", settings_dict), conversation_history)
+                    ##reply, conversation_history = llm.generate_response(user_text, conversation_history, llm_name)
                     warning = _("Assistant:")
                     reply_time = time.time() - reply_start_time
                     warning += f" (response generated in {reply_time:.2f}s)"
                     print(f"🤖 {warning} \"{reply}\"")
                     ##
-                    ##llm.print_conversation_history(conversation_history)
+                    llama_server.print_conversation_history(conversation_history)
 
                     ## Synthesize and play the response
                     tts_start_time = time.time()
