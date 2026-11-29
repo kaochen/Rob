@@ -29,7 +29,9 @@
         "host": "localhost",
         "port": 8000,
         "model_path": "./data/models/gemma-4-E2B-it-Q4_0.gguf",
+        "mmproj_path": "./data/models/mmproj-gemma-4-E2B-it-BF16.gguf",
         "base_url": "http://localhost:8000/v1",
-        "debug": "1"
+        "debug": "1",
+        "bin_path": "./bin/llama.cpp/build/bin/llama-server"
     }
 }

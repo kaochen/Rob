@@ -71,7 +71,7 @@ def query_llama(base_url: str, prompt: str) -> str:
         "temperature": 0.7,
         "max_tokens": 256
     }
-    print(f"Payload: {payload}")
+
     req = urllib.request.Request(
         f"{base_url}/chat/completions",
         data=json.dumps(payload).encode("utf-8"),
@@ -80,7 +80,6 @@ def query_llama(base_url: str, prompt: str) -> str:
     )
     with urllib.request.urlopen(req) as response:
         raw_body = response.read().decode("utf-8")
-        print("Réponse brute du serveur :", raw_body)
         result = json.loads(raw_body)
         return result["choices"][0]["message"]["content"]
 
@@ -94,7 +93,6 @@ def query_llama_with_history(base_url: str, conversation_history: list) -> str:
         "temperature": 0.7,
         "max_tokens": 256
     }
-    print(f"Payload: {payload}")
     req = urllib.request.Request(
         f"{base_url}/chat/completions",
         data=json.dumps(payload).encode("utf-8"),
@@ -143,16 +141,22 @@ def print_conversation_history(conversation_history):
 def init_llama_server(settings_dict):
     settings_dict = setup_settings_for_llama_server(settings_dict)
     model_file = resolve_model_file(settings.read_setting("llm_server.model_path", settings_dict))
+    mmproj_file = resolve_model_file(settings.read_setting("llm_server.mmproj_path", settings_dict))
     host = settings.read_setting("llm_server.host", settings_dict, default_value="localhost")
     port = settings.read_setting("llm_server.port", settings_dict, default_value=8080)
     base_url = settings.read_setting("llm_server.base_url", settings_dict, default_value=f"http://{host}:{port}/v1")
+
+    #FIXME: LLAMA_SERVER_BIN should be configurable in settings.json
+    LLAMA_SERVER_BIN = "./bin/llama.cpp/build/bin/llama-server"
+  
     cmd = [
-        sys.executable, "-m", "llama_cpp.server",
+        LLAMA_SERVER_BIN,
         "--model", model_file,
+        "--mmproj", mmproj_file,
         "--host", host,
         "--port", str(port),
-        "--n_ctx", "4096",
-        "--n_gpu_layers", "-1",
+        "-c", "4096",
+        "-ngl", "-1",
     ]
 
     # Log output to console if debug mode is enabled, otherwise suppress it
@@ -184,7 +188,7 @@ def shutdown_llama_server(server_process):
 
 
 ## Transcription audio via le serveur Llama for future use
-def transcrire_audio(base_url: str, chemin_audio: str, consigne: str = "Transcribe exactly what you hear in the audio.") -> str:
+def transcribe_voice(base_url: str, chemin_audio: str, consigne: str = "Transcribe exactly what you hear in the audio.") -> str:
     # Encode audio file to base64 and send it to the Llama server for transcription
     with open(chemin_audio, "rb") as f:
         audio_b64 = base64.b64encode(f.read()).decode("utf-8")

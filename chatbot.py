@@ -133,8 +133,8 @@ def main():
    
     #init speech-to-text
     stt_model = settings.read_setting("stt.model", settings_dict, default_value=WHISPER_MODEL)
-    whisper_model = stt.init_speak_to_text(stt_model)
-    print(f"✅ Loaded settings: Whisper={stt_model}")
+    ##whisper_model = stt.init_speak_to_text(stt_model)
+    ##print(f"✅ Loaded settings: Whisper={stt_model}")
     goodbye_words = settings.read_setting("llm.goodbye_words", settings_dict, default_value=["goodbye", "bye", "quit", "exit", "stop", "see you", "farewell"])
 
     #init text-to-speech
@@ -177,7 +177,8 @@ def main():
                 warning = _(" Stop button pressed")
                 print(f"📝 {warning}")
                 stt.save_wav(audio_data, TEMP_WAV, sample_rate=rate, channels=ch)
-                user_text = stt.transcribe_audio(whisper_model, TEMP_WAV)
+                user_text = llama_server.transcribe_voice(settings.read_setting("llm_server.base_url", settings_dict), TEMP_WAV)
+                ##user_text = stt.transcribe_audio(whisper_model, TEMP_WAV)
                 transcribe_time = time.time() - start_time
                 print(f"✅ Transcription completed in {transcribe_time:.2f}s: \"{user_text}\"")
                 

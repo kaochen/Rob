@@ -104,9 +104,36 @@ Je suis en train de tester, on va voir ce qui se passe.
 ---
 
 ### 6) Install llama server
-~~~sh
-pip install "llama-cpp-python[server]"
+#### 6.1) Install
+
+~~~bash
+sudo apt install -y nvidia-cuda-toolkit
+git clone https://github.com/ggml-org/llama.cpp
+cd llama.cpp
+cmake -B build -DGGML_CUDA=ON   # Discard -DGGML_CUDA=ON if you only use CPU
+cmake --build build --config Release --target llama-server -j$(nproc)
 ~~~
+
+If build for cuda failed, you can try with gcc12
+~~~bash
+sudo apt update
+sudo apt install -y gcc-12 g++-12
+
+rm -rf build
+cmake -B build -DGGML_CUDA=ON \
+  -DCMAKE_C_COMPILER=gcc-12 \
+  -DCMAKE_CXX_COMPILER=g++-12 \
+  -DCMAKE_CUDA_HOST_COMPILER=g++-12
+
+cmake --build build --config Release --target llama-server -j$(nproc)
+~~~
+or download precompiled file here:
+https://github.com/ggml-org/llama.cpp/releases
+
+**Warning** Adjust lhe path to the llama_server into the settings file
+
+
+
 Download a gguf model file from the https://huggingface.co/ggml-org
 Basic test are made with:
 https://huggingface.co/ggml-org/gemma-4-E2B-it-GGUF/blob/main/gemma-4-E2B-it-Q4_0.gguf
@@ -134,7 +161,6 @@ FIXME : Need a option, if a llama_server is already reachable on the network.
 ~~~bash
 python ./chatbot.py
 ~~~
-
 
 
 ## Localization :
