@@ -8,7 +8,6 @@
         "voice": "estelle"
     },
     "llm": {
-        "model": "gemma3:1b",
         "max_conversation_history": 10,
         "goodbye_words": [
             "goodbye",

@@ -1,33 +1,7 @@
-# Rob — The  (Raspberry Pi Voice Chatbot)
-
-This is a fork of Bob the sentient : https://github.com/OminousIndustries/Bob
+# Rob — A voice chat experiment to learn IA principles
 
 
----fleu
-Configuring the Rapsberry Pi
 
-https://www.raspberrypi.com/software/
-On a linux device install the rpi-imager with :
-~~~bash
-sudo apt install rpi-imager
-~~~
-For the OS Selection, choose into "Rapsberry Pi OS (other)" sub-category : "Rapsberry Pi OS Lite (64-bit)
-
-If the preset configuration did not apply on the new system. Connect a Keyboard and a screen to the Rapsberry : 
-~~~bash
-sudo raspi-config
-##check the ip address:
-ifconfig
-~~~
-
-Many router from your provider come with a web interface, where you can find the address of the new device or assign one use the Mac adress.
-Connection with ssh using the user your setup for the rapsberry and its ip address :
-~~~bash
-ssh user@192.168.x.x
-~~~
-
-
----
 
 ## Step 1 — Audio, Bluetooth & Chatbot Base
 
@@ -129,87 +103,38 @@ Je suis en train de tester, on va voir ce qui se passe.
 ~~~
 ---
 
-### 6) Install Ollama & model
-https://ollama.com/library/gemma3
-
+### 6) Install llama server
 ~~~sh
-# Install Ollama server
-
-# If snap available:
-sudo snap install ollama --edge
-## else
-curl -fsSL https://ollama.com/install.sh | sh
-
-# Enable and start the Ollama daemon
-sudo systemctl enable --now ollama
-
-# Download a small, fast model (the gemma3:1b is more accurate but use more RAM...)
-ollama pull gemma3:270m
-
-# Check :
-ollama run gemma3:270m "How old was Emperor Julius Ceasar when he died ?"
-Julius Caesar died on **15 April 44 BC**.
-
-#Better with a larger model:
-
-ollama run gemma3:1b "How old was Emperor Julius Ceasar when he died ?"
-Emperor Julius Caesar died at the age of 60. 
-He was born in 100 BC and died in 44 BC.
-
-##List the models installed :
-ollama list
-NAME           ID              SIZE      MODIFIED    
-gemma3:1b      8648f39daa8f    815 MB    2 hours ago    
-gemma3:270m    e7d36fb2c3b3    291 MB    5 hours ago
-
-##List the running models
-ollama ps
-
-#Depending on the RAM left (check with using htop)
-ollama stop gemma3:270m 
+pip install "llama-cpp-python[server]"
 ~~~
-https://en.wikipedia.org/wiki/Julius_Caesar
+Download a gguf model file from the https://huggingface.co/ggml-org
+Basic test are made with:
+https://huggingface.co/ggml-org/gemma-4-E2B-it-GGUF/blob/main/gemma-4-E2B-it-Q4_0.gguf
 
-### 7) Generate the audio voice using piper-tts
-~~~bash
-pip install pocket-tts sounddevice soundfile scipy
+Place the model in the data/models folder
+and indicate the gguf file name in the settings.json file: gemma-4-E2B-it-Q4_0.gguf
+
+In the llm_server part :
+~~~json
+ "llm_server": {
+        "host": "localhost",
+        "port": 8000,
+        "model_path": "./data/models/gemma-4-E2B-it-Q4_0.gguf",
+        "base_url": "http://localhost:8000/v1",
+        "debug": "1"
+    }
 ~~~
----
 
-### 7) Create & run `chatbot.py`
+You can tweak the port and adress. For now, it will start the server only localy.
+FIXME : Need a option, if a llama_server is already reachable on the network.
+
+
+### 7) Run `chatbot.py`
 
 ~~~bash
-# Create the chatbot script (paste in the chatbot.py script from the repo)
-nano chatbot.py
+python ./chatbot.py
 ~~~
 
-Find your mic Source ID via `wpctl status`, then launch:
-
-~~~bash
-# Example: MIC_TARGET=66 (replace with your actual Source ID)
-MIC_TARGET=66 python3 chatbot.py
-~~~
-
----
-
-## Step 2 — SPI Display (Waveshare) & “Rob” Chat
-
-### 1) Enable SPI & groups, reboot
-
-~~~bash
-# Enable SPI in raspi-config:
-sudo raspi-config   # Interface Options → SPI → Enable
-
-# Add your user to GPIO/SPI groups
-sudo usermod -a -G gpio,spi $USER
-
-# Reboot to apply
-sudo reboot
-~~~
-
-> After reboot, log back in and continue.
-
----
 
 
 ## Localization :

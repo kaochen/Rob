@@ -15,7 +15,7 @@ from pathlib import Path
 import src.settings as settings
 import src.speech_to_text as stt
 import src.text_to_speech as tts
-import src.llm as llm
+
 import src.llama_server as llama_server
 
 import os
@@ -127,7 +127,7 @@ def main():
     #read settings
     settings_dict = settings.load_settings()
     #init models
-    ##llm_name = llm.init_llm()
+
     #init llama server
     llm_server_process = llama_server.init_llama_server(settings_dict)
    
@@ -144,12 +144,15 @@ def main():
 
     #Stored conversation, keep it short for raspberry pi
     conversation_history = []
-    fichier_conversation = "conversation.json"
+    fichier_conversation = "./data/conversations/conversation.json"
 
     # Load previous conversation if exists
     if os.path.exists(fichier_conversation):
         with open(fichier_conversation, 'r', encoding='utf-8') as f:
             conversation_history = json.load(f)
+    else:
+        print(f"⚠️  No previous conversation found. Starting fresh.")
+        conversation_history = llama_server.init_conversation_history(conversation_history)
 
     ## Welcome message
     print("\n" + "="*50)
@@ -191,7 +194,7 @@ def main():
                     reply_start_time = time.time()
                     conversation_history = llama_server.append_user_message(conversation_history, user_text)
                     reply, conversation_history = llama_server.generate_response(settings.read_setting("llm_server.base_url", settings_dict), conversation_history)
-                    ##reply, conversation_history = llm.generate_response(user_text, conversation_history, llm_name)
+ 
                     warning = _("Assistant:")
                     reply_time = time.time() - reply_start_time
                     warning += f" (response generated in {reply_time:.2f}s)"

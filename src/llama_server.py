@@ -124,6 +124,12 @@ def append_user_message(conversation_history: list, user_text: str) -> list:
     conversation_history.append({'role': 'user', 'content': user_text})
     return conversation_history
 
+def init_conversation_history(conversation_history: list) -> list:
+    if not conversation_history:
+        conversation_history = [
+            {"role": "system", "content": "You are a helpful assistant that responds concisely and accurately. Do not use special characters or emojis in your responses."}
+        ]
+    return conversation_history
 
 
 #Print the conversation history for debugging purposes
@@ -149,7 +155,7 @@ def init_llama_server(settings_dict):
         "--n_gpu_layers", "-1",
     ]
 
-    # Sans stdout/stderr=PIPE, les logs et erreurs s'affichent directement dans votre console
+    # Log output to console if debug mode is enabled, otherwise suppress it
     stdout = sys.stdout if os.environ.get("settings.llm_server.debug") == "1" else subprocess.DEVNULL
     server_process = subprocess.Popen(cmd, stdout=stdout, stderr=subprocess.DEVNULL)
     print(f"Lancement de : {' '.join(cmd)}")
@@ -178,8 +184,8 @@ def shutdown_llama_server(server_process):
 
 
 ## Transcription audio via le serveur Llama for future use
-def transcrire_audio(base_url: str, chemin_audio: str, consigne: str = "Transcris exactement ce fichier audio.") -> str:
-    # Encodage du fichier audio en base64
+def transcrire_audio(base_url: str, chemin_audio: str, consigne: str = "Transcribe exactly what you hear in the audio.") -> str:
+    # Encode audio file to base64 and send it to the Llama server for transcription
     with open(chemin_audio, "rb") as f:
         audio_b64 = base64.b64encode(f.read()).decode("utf-8")
 
