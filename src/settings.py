@@ -31,3 +31,19 @@ def read_setting(param, settings=None, default_value=None):
             return default_value
     
     return value if value != {} else default_value
+
+def update_setting(param, value, settings=None):
+    if settings is None:
+        settings = load_settings()
+    key = param.lower().split(".")
+    d = settings
+    for k in key[:-1]:
+        d = d.setdefault(k, {})
+    d[key[-1]] = value
+    return settings
+
+
+def save_settings(settings):
+    settings_path = Path("settings.json")
+    with open(settings_path, "w") as f:
+        json.dump(settings, f, indent=4)

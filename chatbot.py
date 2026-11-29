@@ -16,6 +16,7 @@ import src.settings as settings
 import src.speech_to_text as stt
 import src.text_to_speech as tts
 import src.llm as llm
+import src.llama_server as llama_server
 
 import os
 import gettext
@@ -127,6 +128,7 @@ def main():
     settings_dict = settings.load_settings()
     #init models
     llm_name = llm.init_llm()
+    llm_server_process = llama_server.init_llama_server(settings_dict)
    
     #init speech-to-text
     stt_model = settings.read_setting("stt.model", settings_dict, default_value=WHISPER_MODEL)
@@ -236,6 +238,8 @@ def main():
 
     msg_goodbye = _("Goodbye")
     tts.synthesize_and_play(msg_goodbye, voice=tts_voice)
+    llama_server.shutdown_llama_server(llm_server_process)
+    warning = _("Shutting down...")
     print(f"\n👋 {msg_goodbye}")
     print("="*50)
 

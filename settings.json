@@ -1,16 +1,36 @@
 {
-  "stt": {
-    "model": "medium",
-    "language": "fr"
-  },
-  "tts": {
-    "language": "french",
-    "voice": "estelle"
-  },
-  "llm": {
-    "model": "gemma3:1b",
-    "max_conversation_history": 10,
-    "goodbye_words": ["goodbye", "bye", "see you", "farewell", "au revoir", "adieu", "ciao", "sayonara", "stop", "exit", "quit", "shut down", "turn off"]
-  }
+    "stt": {
+        "model": "medium",
+        "language": "fr"
+    },
+    "tts": {
+        "language": "french",
+        "voice": "estelle"
+    },
+    "llm": {
+        "model": "gemma3:1b",
+        "max_conversation_history": 10,
+        "goodbye_words": [
+            "goodbye",
+            "bye",
+            "see you",
+            "farewell",
+            "au revoir",
+            "adieu",
+            "ciao",
+            "sayonara",
+            "stop",
+            "exit",
+            "quit",
+            "shut down",
+            "turn off"
+        ]
+    },
+    "llm_server": {
+        "host": "localhost",
+        "port": 8000,
+        "model_path": "./data/models/gemma-4-E2B-it-Q4_0.gguf",
+        "base_url": "http://localhost:8000/v1",
+        "debug": "1"
+    }
 }
-
