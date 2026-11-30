@@ -52,6 +52,11 @@ def init_text_to_speech(model="jean", lang="french_24l"):
 
 
 def synthesize_and_play(text, voice=None, target_sr=None, device=None):
+    #skip synthesis if text is empty or None
+    if text is None or text.strip() == "":
+        print("⚠️  No text provided for synthesis. Skipping TTS.")
+        return
+    
     """Synthesize text to speech in 24-bit PCM at the device's native sample rate and play it."""
     tts, voice_state = voice if voice else init_text_to_speech()
     sr_origin = int(tts.sample_rate)  # 24000 Hz by default

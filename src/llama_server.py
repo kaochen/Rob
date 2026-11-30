@@ -101,7 +101,6 @@ def query_llama_with_history(base_url: str, conversation_history: list) -> str:
     )
     with urllib.request.urlopen(req) as response:
         raw_body = response.read().decode("utf-8")
-        print("Réponse brute du serveur :", raw_body)
         result = json.loads(raw_body)
         return result["choices"][0]["message"]["content"]
 
@@ -123,12 +122,32 @@ def append_user_message(conversation_history: list, user_text: str) -> list:
     return conversation_history
 
 def init_conversation_history(conversation_history: list) -> list:
+    
     if not conversation_history:
-        conversation_history = [
-            {"role": "system", "content": "You are a helpful assistant that responds concisely and accurately. Do not use special characters or emojis in your responses."}
-        ]
+        conversation_history = build_initial_history()
     return conversation_history
 
+def build_initial_history() -> list[dict[str, str]]:
+    system_prompt = _(
+        "You are a voice assistant. Your responses are strictly intended for a Text-to-Speech engine. "
+        "ABSOLUTE RULE: Write out all numbers, dates, times, percentages, and Roman numerals in full words. "
+        "Never use digits (0-9), mathematical or special symbols, or emojis."
+        "Only respond in English, and ensure your answers are concise and precise."
+    )
+
+    # Note aux traducteurs extraite automatiquement par xgettext :
+    # TRANSLATORS: Adapt the date and number phrasing naturally for the target language's TTS.
+    few_shot_user = _("When did the Apollo 11 mission land on the Moon, and how long did it take?")
+    few_shot_assistant = _(
+        "The Apollo eleven mission landed on the Moon on July twentieth, nineteen sixty-nine. "
+        "The journey took approximately seventy-six hours."
+    )
+
+    return [
+        {"role": "system", "content": system_prompt},
+        {"role": "user", "content": few_shot_user},
+        {"role": "assistant", "content": few_shot_assistant},
+    ]
 
 #Print the conversation history for debugging purposes
 def print_conversation_history(conversation_history):
@@ -147,8 +166,8 @@ def init_llama_server(settings_dict):
     base_url = settings.read_setting("llm_server.base_url", settings_dict, default_value=f"http://{host}:{port}/v1")
 
     #FIXME: LLAMA_SERVER_BIN should be configurable in settings.json
-    LLAMA_SERVER_BIN = "./bin/llama.cpp/build/bin/llama-server"
-  
+    LLAMA_SERVER_BIN = settings.read_setting("llm_server.bin_path", settings_dict, default_value="./bin/llama.cpp/build/bin/llama-server")
+
     cmd = [
         LLAMA_SERVER_BIN,
         "--model", model_file,
@@ -156,7 +175,7 @@ def init_llama_server(settings_dict):
         "--host", host,
         "--port", str(port),
         "-c", "4096",
-        "-ngl", "-1",
+        "-ngl", "99",
     ]
 
     # Log output to console if debug mode is enabled, otherwise suppress it
@@ -166,7 +185,7 @@ def init_llama_server(settings_dict):
 
     try:
         if not wait_for_server(base_url, server_process):
-            raise RuntimeError("Le serveur a échoué au démarrage (voir les logs ci-dessus).")
+            raise RuntimeError("Server did not start successfully or crashed.")
         
         print(f"✅ Llama server is running at {base_url}")
         #test a simple query to the server

@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-28 18:14+0100\n"
+"POT-Creation-Date: 2026-11-30 22:12+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -33,21 +33,36 @@ msgstr "Transcription"
 msgid "Recording stopped."
 msgstr ""
 
-#: ../../../src/llm.py:37
-msgid "  Checking Ollama..."
-msgstr ""
-
-#: ../../../src/llm.py:41
-msgid "Ollama not running! Start it with"
-msgstr ""
-
-#: ../../../src/llm.py:50
-msgid "Ollama is up and running!"
-msgstr ""
-
-#: ../../../src/llm.py:68
+#: ../../../src/llama_server.py:117
 msgid "I'm sorry, I had trouble processing that."
 msgstr ""
+
+#: ../../../src/llama_server.py:132
+msgid ""
+"You are a voice assistant. Your responses are strictly intended for a Text-"
+"to-Speech engine. ABSOLUTE RULE: Write out all numbers, dates, times, "
+"percentages, and Roman numerals in full words. Never use digits (0-9), "
+"mathematical or special symbols, or emojis.Only respond in English, and "
+"ensure your answers are concise and precise."
+msgstr ""
+"Tu es un assistant vocal. Tes réponses sont destinées à un synthétiseur "
+"vocal (TTS). RÈGLE ABSOLUE : Écris impérativement tous les nombres, dates, "
+"heures, pourcentages et chiffres romains en toutes lettres. N'utilise aucun "
+"chiffre (0-9), aucun symbole mathématique ou spécial, ni emoji.Ne réponds "
+"qu'en français uniquement et avec des réponses précises et concises"
+
+#: ../../../src/llama_server.py:140
+msgid ""
+"When did the Apollo 11 mission land on the Moon, and how long did it take?"
+msgstr "Quand la mission Apollo 11 a aluni, et combien de temps cela a pris ?"
+
+#: ../../../src/llama_server.py:142
+msgid ""
+"The Apollo eleven mission landed on the Moon on July twentieth, nineteen "
+"sixty-nine. The journey took approximately seventy-six hours."
+msgstr ""
+"La mission Apollo onze à atterri sur la line le vingt juillet mille-neuf-"
+"cent-soixante-neuf"
 
 #: ../../../src/text_to_speech.py:13
 #, python-brace-format
@@ -74,51 +89,69 @@ msgstr ""
 msgid "Error during TTS synthesis"
 msgstr ""
 
-#: ../../../chatbot.py:74
+#: ../../../chatbot.py:75
 msgid "Stop button ready on GPIO 22"
 msgstr ""
 
-#: ../../../chatbot.py:78
+#: ../../../chatbot.py:79
 msgid "WARNING: GPIO pins not accessible"
 msgstr ""
 
-#: ../../../chatbot.py:95
+#: ../../../chatbot.py:96
 msgid "Usage: --mic-target <source-id-or-name>"
 msgstr ""
 
-#: ../../../chatbot.py:99
+#: ../../../chatbot.py:100
 msgid "Received shutdown signal"
 msgstr ""
 
-#: ../../../chatbot.py:153
+#: ../../../chatbot.py:159
 msgid "I am ready! Speak to me and I will respond. Say goodbye to exit."
-msgstr "Je suis prêt! Parlez moi et je répondrais. Dites au revoir pour quitter"
+msgstr ""
+"Je suis prêt! Parlez moi et je répondrais. Dites au revoir pour quitter"
 
-#: ../../../chatbot.py:162 ../../../chatbot.py:171
+#: ../../../chatbot.py:168 ../../../chatbot.py:177
 msgid " Stop button pressed"
 msgstr ""
 
-#: ../../../chatbot.py:180
+#: ../../../chatbot.py:187
 msgid "You said:"
 msgstr ""
 
-#: ../../../chatbot.py:190
+#: ../../../chatbot.py:199
 msgid "Assistant:"
 msgstr ""
 
-#: ../../../chatbot.py:201
+#: ../../../chatbot.py:210
 #, python-brace-format
 msgid "Response played in {tts_time:.2f}s"
 msgstr ""
 
-#: ../../../chatbot.py:214
+#: ../../../chatbot.py:223
 #, python-brace-format
 msgid "Ready again in {AUTO_RESTART_DELAY} seconds..."
 msgstr ""
 
-#: ../../../chatbot.py:237
+#: ../../../chatbot.py:246
 msgid "Goodbye"
 msgstr "Au revoir"
+
+#: ../../../chatbot.py:249
+msgid "Shutting down..."
+msgstr ""
+
+#~ msgid ""
+#~ "You are a voice assistant. Your responses are strictly intended for a "
+#~ "Text-to-Speech (TTS) engine. ABSOLUTE RULE: Write out all numbers, dates, "
+#~ "times, percentages, and Roman numerals in full words. Never use digits "
+#~ "(0-9), mathematical or special symbols, or emojis.Only respond in "
+#~ "English, and ensure your answers are concise and precise."
+#~ msgstr ""
+#~ "Tu es un assistant vocal. Tes réponses sont destinées à un synthétiseur "
+#~ "vocal (TTS).RÈGLE ABSOLUE : Écris impérativement tous les nombres, dates, "
+#~ "heures, pourcentages et chiffres romains en toutes lettres. N'utilise "
+#~ "aucun chiffre (0-9), aucun symbole mathématique ou spécial, ni emoji.Tu "
+#~ "ne réponds qu'en français avec des reponses concises et précises."
 
 #~ msgid "I am ready! Speak to me and I will respond. Say 'goodbye' to exit."
 #~ msgstr ""
